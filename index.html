@@ -30,13 +30,13 @@
   main { width: 100%; max-width: 420px; text-align: center; display: flex; flex-direction: column; align-items: center; }
 
   h1 {
-    font-weight: 500;
-    font-size: clamp(88px, 34vw, 150px);
-    line-height: .9;
-    letter-spacing: -0.06em;
-    overflow: hidden; padding: 0 .04em .1em;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    font-size: clamp(84px, 31vw, 140px);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    padding: 0 .04em .14em;   /* miejsce na ogonek „y” */
   }
-  h1 span { display: inline-block; }
 
   .tag {
     margin-top: 14px;
@@ -62,13 +62,6 @@
   a.btn .txt { text-align: left; }
   a.btn .t1 { display: block; font-size: 19px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; }
   a.btn .t2 { display: block; margin-top: 3px; font-size: 14px; font-weight: 500; color: rgba(37,15,186,.62); }
-  /* czysty ukośny sweep w kolorze marki, przycięty do przycisku */
-  a.btn::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(115deg, transparent 42%, rgba(37,15,186,.10) 50%, transparent 58%) 100% 0 / 300% 100%;
-    animation: sweep 5s var(--mid-s) 2s infinite;
-  }
-  @keyframes sweep { 0% { background-position: 100% 0; } 35%, 100% { background-position: 0% 0; } }
 
   /* komputer / duży ekran: plakat — większy napis i przycisk */
   @media (min-width: 820px) {
@@ -84,23 +77,14 @@
 
   footer { margin-top: 22px; font-size: 12px; font-weight: 500; color: rgba(255,255,255,.45); }
 
-  /* wejścia: slide up + fade, po kolei */
-  .up { opacity: 0; transform: translateY(105%); animation: up .9s var(--ease) .1s forwards; }
-  @keyframes up { to { opacity: 1; transform: none; } }
-  .in { opacity: 0; filter: blur(12px); transform: translateY(22px); animation: in .8s var(--ease) forwards; animation-delay: var(--d); }
-  @keyframes in { to { opacity: 1; filter: blur(0); transform: none; } }
-  @media (prefers-reduced-motion: reduce) {
-    .up, .in { animation: none; opacity: 1; filter: none; transform: none; }
-    a.btn::after { animation: none; }
-  }
 </style>
 </head>
 <body>
 <main>
-  <h1><span class="up">endy</span></h1>
-  <p class="tag in" style="--d:.35s">Everything I bought here is a banger.</p>
+  <h1>endy</h1>
+  <p class="tag">Everything I bought here is a banger.</p>
 
-  <a class="btn in" style="--d:.55s" href="https://ikako.vip/r/endychina" target="_blank" rel="noopener">
+  <a class="btn" href="https://ikako.vip/r/endychina" target="_blank" rel="noopener">
     <img src="kakobuy.png" alt="Kakobuy">
     <span class="txt">
       <span class="t1">Register on Kakobuy</span>
@@ -108,7 +92,7 @@
     </span>
   </a>
 
-  <footer class="in" style="--d:.7s">@endychina</footer>
+  <footer>@endychina</footer>
 </main>
 </body>
 </html>
