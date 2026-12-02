@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>endy</title>
+<meta name="description" content="Everything I bought here is a banger.">
+<meta name="theme-color" content="#250FBA">
+<meta property="og:title" content="endy">
+<meta property="og:description" content="Everything I bought here is a banger.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23250FBA'/><text x='50' y='70' font-size='64' text-anchor='middle' fill='white' font-family='Helvetica Neue,Helvetica,Arial' font-weight='500' letter-spacing='-3'>e</text></svg>">
+<style>
+  :root {
+    --blue: #250FBA;   /* brand: granat */
+    --white: #FFFFFF;  /* brand: biały */
+    --ease: cubic-bezier(.23,1,.32,1);
+    --mid-s: cubic-bezier(.67,0,.31,.99);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--blue); }
+  body {
+    min-height: 100svh;
+    color: var(--white);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex; justify-content: center; align-items: center;
+    padding: max(6svh, env(safe-area-inset-top)) 6% max(6svh, env(safe-area-inset-bottom));
+    overflow-x: hidden;
+  }
+  main { width: 100%; max-width: 420px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+
+  h1 {
+    font-weight: 500;
+    font-size: clamp(88px, 34vw, 150px);
+    line-height: .9;
+    letter-spacing: -0.06em;
+    overflow: hidden; padding: 0 .04em .1em;
+  }
+  h1 span { display: inline-block; }
+
+  .tag {
+    margin-top: 14px;
+    font-size: 19px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25;
+    color: rgba(255,255,255,.78);
+  }
+
+  /* jeden biały prostokąt, ostre rogi */
+  a.btn {
+    margin-top: 44px; width: 100%;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    padding: 18px 20px;
+    background: var(--white); color: var(--blue);
+    text-decoration: none; border-radius: 0;
+    box-shadow: 0 14px 34px rgba(10,3,70,.45);
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+    -webkit-tap-highlight-color: transparent;
+  }
+  a.btn:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(10,3,70,.5); }
+  a.btn:active { transform: scale(.975); transition-duration: .12s; }
+  a.btn img { flex: none; height: 34px; width: auto; display: block; }
+  a.btn .txt { text-align: left; }
+  a.btn .t1 { display: block; font-size: 19px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; }
+  a.btn .t2 { display: block; margin-top: 3px; font-size: 14px; font-weight: 500; color: rgba(37,15,186,.62); }
+  /* czysty ukośny sweep w kolorze marki, przycięty do przycisku */
+  a.btn::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, transparent 42%, rgba(37,15,186,.10) 50%, transparent 58%) 100% 0 / 300% 100%;
+    animation: sweep 5s var(--mid-s) 2s infinite;
+  }
+  @keyframes sweep { 0% { background-position: 100% 0; } 35%, 100% { background-position: 0% 0; } }
+
+  /* komputer / duży ekran: plakat — większy napis i przycisk */
+  @media (min-width: 820px) {
+    main { max-width: 620px; }
+    h1 { font-size: min(32vh, 300px); }
+    .tag { margin-top: 2vh; font-size: clamp(20px, 2.6vh, 28px); }
+    a.btn { margin-top: 6vh; width: 520px; padding: 24px 28px; gap: 18px; }
+    a.btn img { height: 44px; }
+    a.btn .t1 { font-size: 24px; }
+    a.btn .t2 { font-size: 16px; margin-top: 4px; }
+    main footer { margin-top: 3.5vh; font-size: 14px; }
+  }
+
+  footer { margin-top: 22px; font-size: 12px; font-weight: 500; color: rgba(255,255,255,.45); }
+
+  /* wejścia: slide up + fade, po kolei */
+  .up { opacity: 0; transform: translateY(105%); animation: up .9s var(--ease) .1s forwards; }
+  @keyframes up { to { opacity: 1; transform: none; } }
+  .in { opacity: 0; filter: blur(12px); transform: translateY(22px); animation: in .8s var(--ease) forwards; animation-delay: var(--d); }
+  @keyframes in { to { opacity: 1; filter: blur(0); transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .up, .in { animation: none; opacity: 1; filter: none; transform: none; }
+    a.btn::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1><span class="up">endy</span></h1>
+  <p class="tag in" style="--d:.35s">Everything I bought here is a banger.</p>
+
+  <a class="btn in" style="--d:.55s" href="https://ikako.vip/r/endychina" target="_blank" rel="noopener">
+    <img src="kakobuy.png" alt="Kakobuy">
+    <span class="txt">
+      <span class="t1">Register on Kakobuy</span>
+      <span class="t2">20% off · −24% shipping</span>
+    </span>
+  </a>
+
+  <footer class="in" style="--d:.7s">@endychina</footer>
+</main>
+</body>
+</html>
